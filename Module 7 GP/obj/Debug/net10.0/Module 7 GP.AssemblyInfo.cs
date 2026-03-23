@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Module 7 GP")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c3b3b9954f281e18965b8cde282e6927042773e6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7053b843b47ed69db10c2983765921409f97afb8")]
 [assembly: System.Reflection.AssemblyProductAttribute("Module 7 GP")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Module 7 GP")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

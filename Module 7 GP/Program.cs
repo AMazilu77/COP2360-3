@@ -5,14 +5,17 @@ using System.Text.Json;
 
 class Program
 {
+    // this is the file path for the JSON file where the dictionary will be saved and loaded from.
     static string filePath = "animals.json";
 
+// 
     static void Main()
     {
         Dictionary<string, List<string>> animals = LoadAnimals();
 
         bool running = true;
 
+        // this prints a list of options for the user to choose from. 
         while (running)
         {
             Console.WriteLine("\n--** Animal Dictionary List **--");
@@ -36,6 +39,7 @@ class Program
                     Console.Write("Enter breed: ");
                     string breed = Console.ReadLine();
 
+            // this checks if the animal type already exists in the dictionary. If it doesn't, it creates a new entry for that animal type with an empty list of breeds. Then it adds the breed to the list of breeds for that animal type and saves the updated dictionary to the JSON file.
                     if (!animals.ContainsKey(animal))
                     {
                         animals[animal] = new List<string>();
@@ -45,7 +49,7 @@ class Program
                     SaveAnimals(animals);
                     Console.WriteLine($"Added {breed} to {animal} successfully!");
                     break;
-
+// this case displays the contents of the dictionary in a readable format. It iterates through each key-value pair in the dictionary, printing the animal type (key) and its associated breeds (values) in a structured way.
                 case "2":
                     Console.WriteLine("\n--** Animal Dictionary **--");
 
@@ -139,6 +143,7 @@ class Program
             }
         }
 
+        // this is the basic starting dictionary with some default values so the file is not empty! 
         return new Dictionary<string, List<string>>
         {
             ["Dog"] = new List<string> { "Bulldog", "Poodle", "Chihuahua", "Pug" },
@@ -147,6 +152,7 @@ class Program
         };
     }
 
+    // this method saves the current state of the dictionary to a JSON file!
     static void SaveAnimals(Dictionary<string, List<string>> animals)
     {
         string json = JsonSerializer.Serialize(animals, new JsonSerializerOptions
@@ -154,6 +160,8 @@ class Program
             WriteIndented = true
         });
 
+
+// this writes the JSON string to the specified file path, effectively saving the current state of the dictionary to a file that can be loaded later.
         File.WriteAllText(filePath, json);
     }
 }
